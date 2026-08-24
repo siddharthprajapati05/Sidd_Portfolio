@@ -9,7 +9,7 @@ import { AnimatedSection } from "~/components/ui/AnimatedSection";
 import { SectionHeading } from "~/components/ui/SectionHeading";
 
 const stats = [
-  { value: "550+", label: "DSA Problems" },
+  { value: "600+", label: "DSA Problems" },
   { value: "5+", label: "Projects Delivered" },
   { value: "10+", label: "Certificates" },
 ];
@@ -94,7 +94,7 @@ export function About({ profileImages = [] }: AboutProps) {
           </div>
 
           <div>
-            <p className="text-[#a1a1aa] leading-relaxed text-base">
+            <p className="text-[#a1a1aa] leading-relaxed text-base whitespace-pre-line">
               {personalInfo.bio}
             </p>
             <div className="mt-8 grid grid-cols-2 gap-4">

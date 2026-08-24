@@ -9,10 +9,11 @@ import {
   Zap,
   Users,
   Database,
- Camera,
- SquarePen,
- Waypoints
-
+  Camera,
+  SquarePen,
+  Waypoints,
+  FlaskConical,
+  TrendingUp,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { Project } from "~/types/data";
@@ -27,7 +28,9 @@ const highlightIcons: Record<string, LucideIcon> = {
   Package,
   Camera,
   SquarePen,
-  Waypoints
+  Waypoints,
+  FlaskConical,
+  TrendingUp,
 };
 
 interface ProjectCardProps {
@@ -46,7 +49,6 @@ export function ProjectCard({ project, featured, className }: ProjectCardProps) 
         isDisabled
           ? "opacity-40 cursor-not-allowed"
           : "glass-hover hover:-translate-y-2 hover:shadow-[0_0_40px_rgba(239,68,68,0.15)]",
-        featured && "md:col-span-2",
         className
       )}
     >

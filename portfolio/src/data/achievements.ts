@@ -13,10 +13,10 @@ export const achievements: Achievement[] = [
   {
     id: "achievement-2",
     category: "ALGORITHMIC CONSISTENCY",
-    title: "550+ LeetCode Solved",
+    title: "600+ Problems Solved",
     topic: "Data Structures & Algorithms",
     description:
-      "Successfully solved over 550 complex algorithmic challenges, drastically strengthening logic building, pattern recognition, and optimization skills.",
+      "Successfully solved over 700 complex algorithmic challenges on LeetCode and GeeksforGeeks, strengthening logic building, pattern recognition, and optimization skills.", 
     icon: "💻",
   },
 ];
