@@ -23,7 +23,7 @@ export function Navbar() {
         <div className="flex items-center justify-between">
           <Link href={isHome ? "#hero" : "/"} className="text-lg font-extrabold text-white">
             {personalInfo.name.split(" ")[0]}
-            <span className="text-red-500">.</span>
+            <span className="text-indigo-500">.</span>
           </Link>
 
           {/* Desktop nav */}
@@ -46,7 +46,7 @@ export function Navbar() {
                   {isActive && (
                     <motion.span
                       layoutId="nav-pill"
-                      className="absolute inset-0 rounded-xl bg-red-500/15 border border-red-500/30"
+                      className="absolute inset-0 rounded-xl bg-indigo-500/15 border border-indigo-500/30"
                       transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
                     />
                   )}
@@ -58,7 +58,7 @@ export function Navbar() {
               href={personalInfo.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-3 py-1.5 text-sm font-medium rounded-xl text-red-400 hover:bg-red-500/10 transition-colors"
+              className="px-3 py-1.5 text-sm font-medium rounded-xl text-indigo-400 hover:bg-indigo-500/10 transition-colors"
             >
               Resume
             </a>
@@ -67,7 +67,7 @@ export function Navbar() {
           {/* Mobile toggle */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden text-zinc-400 hover:text-red-400 transition-colors"
+            className="md:hidden text-zinc-400 hover:text-indigo-400 transition-colors"
             aria-label="Toggle menu"
           >
             {isOpen ? <X size={24} /> : <Menu size={24} />}
@@ -98,7 +98,7 @@ export function Navbar() {
                     className={cn(
                       "px-4 py-3 rounded-xl text-base font-bold transition-all",
                       isActive
-                        ? "text-red-400 bg-red-500/10"
+                        ? "text-indigo-400 bg-indigo-500/10"
                         : "text-zinc-400 hover:text-white hover:bg-zinc-800/50"
                     )}
                   >
@@ -111,7 +111,7 @@ export function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setIsOpen(false)}
-                className="px-4 py-3 rounded-xl text-base font-bold transition-all text-red-400 hover:bg-red-500/10"
+                className="px-4 py-3 rounded-xl text-base font-bold transition-all text-indigo-400 hover:bg-indigo-500/10"
               >
                 Resume
               </a>

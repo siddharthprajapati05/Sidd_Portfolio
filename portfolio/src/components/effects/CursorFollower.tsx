@@ -45,7 +45,7 @@ export function CursorFollower() {
       style={{
         x,
         y,
-        background: "radial-gradient(circle, rgba(239,68,68,0.6) 0%, rgba(239,68,68,0) 70%)",
+        background: "radial-gradient(circle, rgba(99,102,241,0.6) 0%, rgba(99,102,241,0) 70%)",
         mixBlendMode: "screen",
       }}
       aria-hidden="true"

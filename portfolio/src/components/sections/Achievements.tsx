@@ -26,13 +26,13 @@ export function Achievements() {
                 delay: index * 0.15,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="achievement-card group relative rounded-xl border border-white/10 bg-[#0f0f0f] p-6 md:p-8 transition-all duration-500 hover:border-red-500/30 hover:shadow-[0_0_40px_rgba(239,68,68,0.08)]"
+              className="achievement-card group relative rounded-xl border border-white/10 bg-[#0f0f0f] p-6 md:p-8 transition-all duration-500 hover:border-indigo-500/30 hover:shadow-[0_0_40px_rgba(99,102,241,0.08)]"
             >
               {/* Subtle gradient overlay on hover */}
-              <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-red-500/[0.03] to-orange-500/[0.02] opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+              <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-indigo-500/[0.03] to-violet-500/[0.02] opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
               {/* Icon */}
-              <div className="relative mb-5 flex h-12 w-12 items-center justify-center rounded-lg bg-white/[0.06] border border-white/[0.08] text-2xl group-hover:border-red-500/20 transition-colors duration-300">
+              <div className="relative mb-5 flex h-12 w-12 items-center justify-center rounded-lg bg-white/[0.06] border border-white/[0.08] text-2xl group-hover:border-indigo-500/20 transition-colors duration-300">
                 {achievement.icon}
               </div>
 
@@ -42,7 +42,7 @@ export function Achievements() {
               </span>
 
               {/* Title */}
-              <h3 className="relative text-xl font-bold text-[#fafafa] mb-4 group-hover:text-red-400 transition-colors duration-300">
+              <h3 className="relative text-xl font-bold text-[#fafafa] mb-4 group-hover:text-indigo-400 transition-colors duration-300">
                 {achievement.title}
               </h3>
 
@@ -61,7 +61,7 @@ export function Achievements() {
               </p>
 
               {/* Bottom accent line on hover */}
-              <div className="absolute bottom-0 left-6 right-6 h-[1px] bg-gradient-to-r from-transparent via-red-500/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="absolute bottom-0 left-6 right-6 h-[1px] bg-gradient-to-r from-transparent via-indigo-500/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             </motion.div>
           ))}
         </div>

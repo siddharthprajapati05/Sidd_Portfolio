@@ -45,14 +45,14 @@ export function Hero() {
         <motion.h1
           variants={fadeInUp}
           className="mt-2 text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight text-[#fafafa] leading-[1.1]"
-          style={{ textShadow: "0 0 60px rgba(239, 68, 68, 0.2)" }}
+          style={{ textShadow: "0 0 60px rgba(99, 102, 241, 0.2)" }}
         >
           {personalInfo.name.toUpperCase()}
         </motion.h1>
 
         {/* Role badge */}
         <motion.div variants={fadeInUp} className="mt-4 flex justify-center">
-          <span className="inline-flex items-center bg-red-500 text-white px-4 py-1.5 rounded-full text-sm font-medium">
+          <span className="inline-flex items-center bg-indigo-500 text-white px-4 py-1.5 rounded-full text-sm font-medium">
             {personalInfo.title}
           </span>
         </motion.div>
@@ -84,7 +84,7 @@ export function Hero() {
         >
           <a
             href="#contact"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-red-500 text-white text-sm font-medium shadow-lg shadow-red-500/25 transition-all duration-300 hover:bg-red-600"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-indigo-500 text-white text-sm font-medium shadow-lg shadow-indigo-500/25 transition-all duration-300 hover:bg-indigo-600"
           >
             Let&apos;s Connect
             <ArrowRight size={16} />
@@ -96,7 +96,7 @@ export function Hero() {
           >
             {personalInfo.email}
             {copied ? (
-              <Check size={14} className="text-red-400" />
+              <Check size={14} className="text-indigo-400" />
             ) : (
               <Copy size={14} />
             )}
@@ -114,7 +114,7 @@ export function Hero() {
         <a href="#about" aria-label="Scroll down" className="group">
           <ArrowDown
             size={20}
-            className="text-[#a1a1aa]/40 scroll-indicator group-hover:text-red-400 transition-colors"
+            className="text-[#a1a1aa]/40 scroll-indicator group-hover:text-indigo-400 transition-colors"
           />
         </a>
       </motion.div>

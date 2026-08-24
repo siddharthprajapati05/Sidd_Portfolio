@@ -25,7 +25,7 @@ export default function BlogPage() {
     <div className="mx-auto max-w-6xl px-4 py-16 md:py-24">
       <Link
         href="/"
-        className="inline-flex items-center gap-2 text-sm text-zinc-400 hover:text-red-400 transition-all duration-300 px-3 py-1.5 rounded-lg hover:bg-zinc-800/50 mb-8"
+        className="inline-flex items-center gap-2 text-sm text-zinc-400 hover:text-indigo-400 transition-all duration-300 px-3 py-1.5 rounded-lg hover:bg-zinc-800/50 mb-8"
       >
         <ArrowLeft size={16} />
         Back to Home

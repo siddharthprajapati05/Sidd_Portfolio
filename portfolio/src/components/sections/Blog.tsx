@@ -42,7 +42,7 @@ export function Blog({ posts }: BlogProps) {
         <div className="flex justify-center mt-8">
           <Link
             href="/blog"
-            className="text-sm text-zinc-400 hover:text-red-400 transition-colors"
+            className="text-sm text-zinc-400 hover:text-indigo-400 transition-colors"
           >
             View all posts →
           </Link>

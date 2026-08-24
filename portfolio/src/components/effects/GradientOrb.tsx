@@ -41,7 +41,7 @@ export function GradientOrb() {
       <motion.div
         className="absolute w-[600px] h-[600px] rounded-full opacity-20 blur-[120px] pointer-events-none"
         style={{
-          background: "radial-gradient(circle, rgba(239,68,68,0.4) 0%, rgba(249,115,22,0.3) 40%, transparent 70%)",
+          background: "radial-gradient(circle, rgba(99,102,241,0.4) 0%, rgba(249,115,22,0.3) 40%, transparent 70%)",
           left: leftPrimary,
           top: topPrimary,
           x: "-50%",
@@ -51,7 +51,7 @@ export function GradientOrb() {
       <motion.div
         className="absolute w-[300px] h-[300px] rounded-full opacity-15 blur-[80px] pointer-events-none"
         style={{
-          background: "radial-gradient(circle, rgba(249,115,22,0.5) 0%, rgba(239,68,68,0.2) 50%, transparent 70%)",
+          background: "radial-gradient(circle, rgba(249,115,22,0.5) 0%, rgba(99,102,241,0.2) 50%, transparent 70%)",
           left: leftSecondary,
           top: topSecondary,
           x: "-50%",

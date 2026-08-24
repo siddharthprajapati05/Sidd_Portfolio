@@ -42,7 +42,7 @@ export function About({ profileImages = [] }: AboutProps) {
         <div className="grid gap-10 md:grid-cols-2 items-center">
           {/* Profile photo / carousel */}
           <div className="aspect-square rounded-2xl bg-white/5 border border-white/10 relative overflow-hidden group">
-            <div className="absolute -inset-1 rounded-2xl bg-gradient-to-br from-red-500/20 to-orange-500/20 blur-xl opacity-50 z-0" />
+            <div className="absolute -inset-1 rounded-2xl bg-gradient-to-br from-indigo-500/20 to-violet-500/20 blur-xl opacity-50 z-0" />
 
             {imageCount === 0 ? (
               <div className="relative z-10 w-full h-full flex items-center justify-center">
@@ -101,7 +101,7 @@ export function About({ profileImages = [] }: AboutProps) {
               {stats.map((stat) => (
                 <div
                   key={stat.label}
-                  className="glass rounded-lg p-4 text-center transition-all duration-300 hover:shadow-[0_0_20px_rgba(239,68,68,0.15)]"
+                  className="glass rounded-lg p-4 text-center transition-all duration-300 hover:shadow-[0_0_20px_rgba(99,102,241,0.15)]"
                 >
                   <p className="text-2xl font-bold text-[#fafafa]">
                     {stat.value}
@@ -115,9 +115,9 @@ export function About({ profileImages = [] }: AboutProps) {
               {/* Building Tools card */}
               <a
                 href="#projects"
-                className="glass rounded-lg p-4 text-center transition-all duration-300 hover:shadow-[0_0_20px_rgba(239,68,68,0.15)] group/card flex flex-col items-center justify-center"
+                className="glass rounded-lg p-4 text-center transition-all duration-300 hover:shadow-[0_0_20px_rgba(99,102,241,0.15)] group/card flex flex-col items-center justify-center"
               >
-                <Wrench className="w-6 h-6 text-red-400 group-hover/card:rotate-12 transition-transform duration-300" />
+                <Wrench className="w-6 h-6 text-indigo-400 group-hover/card:rotate-12 transition-transform duration-300" />
                 <p className="text-sm text-[#a1a1aa]/60 mt-2">
                   Building Useful Tools
                 </p>

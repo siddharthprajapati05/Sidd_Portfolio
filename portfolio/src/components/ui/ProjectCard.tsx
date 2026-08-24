@@ -48,7 +48,7 @@ export function ProjectCard({ project, featured, className }: ProjectCardProps) 
         "group rounded-xl glass p-6 transition-all duration-300",
         isDisabled
           ? "opacity-40 cursor-not-allowed"
-          : "glass-hover hover:-translate-y-2 hover:shadow-[0_0_40px_rgba(239,68,68,0.15)]",
+          : "glass-hover hover:-translate-y-2 hover:shadow-[0_0_40px_rgba(99,102,241,0.15)]",
         className
       )}
     >
@@ -59,7 +59,7 @@ export function ProjectCard({ project, featured, className }: ProjectCardProps) 
               "text-xl font-semibold transition-colors",
               isDisabled
                 ? "text-[#555]"
-                : "text-[#fafafa] group-hover:text-red-400"
+                : "text-[#fafafa] group-hover:text-indigo-400"
             )}
           >
             {project.title}
@@ -90,8 +90,8 @@ export function ProjectCard({ project, featured, className }: ProjectCardProps) 
                 className="flex items-start gap-3 rounded-lg bg-white/[0.03] border border-white/[0.06] p-3"
               >
                 {Icon && (
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-red-500/10">
-                    <Icon size={16} className="text-red-400" />
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-indigo-500/10">
+                    <Icon size={16} className="text-indigo-400" />
                   </div>
                 )}
                 <div>
@@ -131,7 +131,7 @@ export function ProjectCard({ project, featured, className }: ProjectCardProps) 
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 text-sm text-[#a1a1aa] hover:text-red-400 transition-colors"
+              className="flex items-center gap-1.5 text-sm text-[#a1a1aa] hover:text-indigo-400 transition-colors"
             >
               <Github size={16} />
               Code
@@ -142,7 +142,7 @@ export function ProjectCard({ project, featured, className }: ProjectCardProps) 
               href={project.npmUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 text-sm text-[#a1a1aa] hover:text-red-400 transition-colors"
+              className="flex items-center gap-1.5 text-sm text-[#a1a1aa] hover:text-indigo-400 transition-colors"
             >
               <Package size={16} />
               npm
@@ -153,7 +153,7 @@ export function ProjectCard({ project, featured, className }: ProjectCardProps) 
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 text-sm text-[#a1a1aa] hover:text-red-400 transition-colors"
+              className="flex items-center gap-1.5 text-sm text-[#a1a1aa] hover:text-indigo-400 transition-colors"
             >
               <ExternalLink size={16} />
               Live Demo

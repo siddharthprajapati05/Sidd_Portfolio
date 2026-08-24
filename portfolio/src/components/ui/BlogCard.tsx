@@ -28,11 +28,11 @@ export function BlogCard({ post, className, featured = false }: BlogCardProps) {
       <div className="flex flex-col h-full">
         <div className="flex items-center gap-2 text-xs text-zinc-500 mb-3">
           <time dateTime={post.date}>{formattedDate}</time>
-          <span className="w-1 h-1 rounded-full bg-red-500" />
+          <span className="w-1 h-1 rounded-full bg-indigo-500" />
           <span>{post.readTime}</span>
         </div>
         <h3 className={cn(
-          "font-extrabold text-white group-hover:text-red-400 transition-colors",
+          "font-extrabold text-white group-hover:text-indigo-400 transition-colors",
           featured ? "text-2xl" : "text-base"
         )}>
           {post.title}
@@ -47,14 +47,14 @@ export function BlogCard({ post, className, featured = false }: BlogCardProps) {
           <div className="flex flex-wrap gap-2">
             {post.tags.map((tag) => (
               <span key={tag} className="flex items-center gap-1.5 text-[10px] text-zinc-500">
-                <span className="w-1.5 h-1.5 rounded-full bg-red-500/60" />
+                <span className="w-1.5 h-1.5 rounded-full bg-indigo-500/60" />
                 {tag}
               </span>
             ))}
           </div>
           <ArrowRight
             size={16}
-            className="text-zinc-600 group-hover:text-red-400 transition-colors shrink-0"
+            className="text-zinc-600 group-hover:text-indigo-400 transition-colors shrink-0"
           />
         </div>
       </div>

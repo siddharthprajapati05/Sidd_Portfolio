@@ -19,7 +19,7 @@ export function TestimonialCard({ testimonial, className, rotation = 0 }: Testim
       style={{ transform: `rotate(${rotation}deg)` }}
     >
       {/* Large red quote mark */}
-      <span className="text-5xl font-extrabold text-red-500/30 leading-none block -mb-4">
+      <span className="text-5xl font-extrabold text-indigo-500/30 leading-none block -mb-4">
         &ldquo;
       </span>
       <p className="text-[#a1a1aa] text-sm leading-relaxed">
@@ -35,7 +35,7 @@ export function TestimonialCard({ testimonial, className, rotation = 0 }: Testim
             className="h-10 w-10 rounded-full object-cover"
           />
         ) : (
-          <div className="h-10 w-10 rounded-full bg-gradient-to-br from-red-500 to-orange-500 flex items-center justify-center text-sm font-extrabold text-white">
+          <div className="h-10 w-10 rounded-full bg-gradient-to-br from-indigo-500 to-violet-500 flex items-center justify-center text-sm font-extrabold text-white">
             {testimonial.name.charAt(0)}
           </div>
         )}
@@ -48,13 +48,13 @@ export function TestimonialCard({ testimonial, className, rotation = 0 }: Testim
                 href={testimonial.profileUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-red-400/70 hover:underline hover:text-red-400 transition-colors"
+                className="inline-flex items-center gap-1 text-indigo-400/70 hover:underline hover:text-indigo-400 transition-colors"
               >
                 {testimonial.company}
                 <ExternalLink className="size-3" />
               </a>
             ) : (
-              <span className="text-red-400/70">{testimonial.company}</span>
+              <span className="text-indigo-400/70">{testimonial.company}</span>
             )}
           </p>
         </div>

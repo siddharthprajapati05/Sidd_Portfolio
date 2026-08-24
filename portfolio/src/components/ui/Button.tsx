@@ -22,7 +22,7 @@ export function Button({
 
   const variants = {
     primary:
-      "bg-red-500 text-white hover:bg-red-600 shadow-lg shadow-red-500/20 hover:shadow-red-500/40",
+      "bg-indigo-500 text-white hover:bg-indigo-600 shadow-lg shadow-indigo-500/20 hover:shadow-indigo-500/40",
     secondary:
       "glass text-[#fafafa] hover:bg-white/10",
     outline:
