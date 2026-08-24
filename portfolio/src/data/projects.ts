@@ -122,3 +122,4 @@ export const projects: Project[] = [
     disabled: true,
   },
 ];
+
