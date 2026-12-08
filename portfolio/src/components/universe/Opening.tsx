@@ -23,7 +23,7 @@ export function Opening() {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches || sessionStorage.getItem("neural-intro")) return;
     sessionStorage.setItem("neural-intro", "1");
     const start = requestAnimationFrame(() => setVisible(true));
-    const stop = setTimeout(() => setVisible(false), 3000);
+    const stop = setTimeout(() => setVisible(false), 2500);
     const dismiss = (event: KeyboardEvent) => {
       if (event.key === "Escape" || event.key === "Tab") setVisible(false);
     };
