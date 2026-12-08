@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowLeft, Github } from "lucide-react";
+import { CaseStudy } from "~/components/universe/CaseStudy";
 import { projects } from "~/data/projects";
 
 const project = projects.find(({ id }) => id === "ziva")!;
@@ -24,38 +23,18 @@ const apiGroups = [
 
 export default function ZivaPage() {
   return (
-    <article className="mx-auto max-w-4xl px-6 pb-20 pt-12 md:pt-20">
-      <div className="flex flex-wrap gap-5 text-sm text-indigo-300">
-        <Link href="/#projects" className="inline-flex items-center gap-2 hover:text-indigo-200">
-          <ArrowLeft size={16} />
-          Back to Projects
-        </Link>
-        <a href={project.githubUrl} className="inline-flex items-center gap-2 hover:text-indigo-200">
-          <Github size={16} />
-          View code on GitHub
-        </a>
-      </div>
-
-      <header className="mt-8">
-        <h1 className="text-3xl font-semibold tracking-tight text-white md:text-5xl">{project.title}</h1>
-        <p className="mt-4 text-lg text-indigo-300">AI-Powered Product Advertisement Image and Video Generation Platform</p>
-        <p className="mt-4 leading-relaxed text-zinc-300">
+    <CaseStudy
+      project={project}
+      subtitle={<>
+          AI-Powered Product Advertisement Image and Video Generation Platform
+        </>}
+      introduction={<>
           Ziva helps small businesses, creators, and marketers turn product photos and creative directions
           into ad images and short videos for social media. The full-stack SaaS combines multimodal generation,
           credit-based usage, and cloud media management in one workflow.
-        </p>
-        <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
-          {project.highlights?.map(({ label, detail }) => (
-            <div key={label} className="glass rounded-lg p-4">
-              <dt className="text-sm font-semibold text-white">{label}</dt>
-              <dd className="mt-1 text-sm text-zinc-400">{detail}</dd>
-            </div>
-          ))}
-        </dl>
-      </header>
-
-      <div className="mt-12 space-y-10 leading-relaxed text-zinc-300 [&_h2]:mb-3 [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:text-white [&_p+p]:mt-3">
-        <section>
+        </>}
+    >
+        <section data-entrance>
           <h2>Multimodal generation workflow</h2>
           <ol className="list-decimal space-y-2 pl-5">
             <li>Sign in with Clerk, upload product reference photos, and enter a product name, description, and creative prompt.</li>
@@ -77,7 +56,7 @@ export default function ZivaPage() {
           </dl>
         </section>
 
-        <section>
+        <section data-entrance>
           <h2>Authentication, credits, and project management</h2>
           <p>
             Clerk provides registration, sign-in, and session management. The Express API verifies authenticated
@@ -91,7 +70,7 @@ export default function ZivaPage() {
           </p>
         </section>
 
-        <section>
+        <section data-entrance>
           <h2>Full-stack and cloud architecture</h2>
           <ul className="list-disc space-y-2 pl-5">
             <li>React 19, Vite, and TypeScript power the generator, results, dashboard, gallery, and pricing pages. The responsive interface uses Tailwind CSS, Framer Motion, and Lenis.</li>
@@ -102,7 +81,7 @@ export default function ZivaPage() {
           <p className="mt-3">Environment variables configure API credentials, authentication secrets, database access, and cloud services.</p>
         </section>
 
-        <section>
+        <section data-entrance>
           <h2>REST API</h2>
           <dl className="grid gap-3 sm:grid-cols-3">
             {apiGroups.map(([label, operations]) => (
@@ -114,7 +93,7 @@ export default function ZivaPage() {
           </dl>
         </section>
 
-        <section>
+        <section data-entrance>
           <h2>Potential applications and future work</h2>
           <p>
             Ziva supports e-commerce promotions, product launches, and social ad campaigns. Planned SaaS work
@@ -126,7 +105,6 @@ export default function ZivaPage() {
             and social publishing. Other planned work includes media quality evaluation, Docker deployment, and CI/CD.
           </p>
         </section>
-      </div>
-    </article>
+    </CaseStudy>
   );
 }

@@ -1,25 +1,17 @@
+import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { personalInfo } from "~/data/personal";
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/5 py-8 px-4 md:px-6">
-      <div className="mx-auto max-w-6xl flex flex-col md:flex-row items-center justify-between gap-4">
-        <p className="text-sm text-[#a1a1aa]/60">
-          &copy; {new Date().getFullYear()} {personalInfo.name}. All rights reserved.
-        </p>
-        <div className="flex items-center gap-6">
-          {personalInfo.socials.map((social) => (
-            <a
-              key={social.platform}
-              href={social.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm text-[#a1a1aa]/60 hover:text-indigo-400 transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(99,102,241,0.5)]"
-            >
-              {social.platform}
-            </a>
+    <footer className="universe-footer">
+      <div className="universe-shell footer-inner">
+        <p>&copy; {new Date().getFullYear()} {personalInfo.name}. All rights reserved.</p>
+        <div>
+          {personalInfo.socials.map(({ platform, url }) => (
+            <a key={platform} href={url} target="_blank" rel="noopener noreferrer">{platform} <ArrowUpRight size={12} /></a>
           ))}
         </div>
+        <a href="#site-top">Back to top <ArrowUp size={13} /></a>
       </div>
     </footer>
   );

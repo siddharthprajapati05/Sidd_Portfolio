@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowLeft, ArrowDown, Github } from "lucide-react";
+import { ArrowDown } from "lucide-react";
+import { CaseStudy } from "~/components/universe/CaseStudy";
 import { projects } from "~/data/projects";
 
 const project = projects.find(({ id }) => id === "retail-analytics")!;
@@ -20,26 +20,14 @@ const queryFlow = [
 
 export default function RetailAnalyticsPage() {
   return (
-    <article className="mx-auto max-w-4xl px-6 pb-20 pt-12 md:pt-20">
-      <div className="flex flex-wrap gap-5 text-sm text-indigo-300">
-        <Link href="/#projects" className="inline-flex items-center gap-2 hover:text-indigo-200">
-          <ArrowLeft size={16} />
-          Back to Projects
-        </Link>
-        <a href={project.githubUrl} className="inline-flex items-center gap-2 hover:text-indigo-200">
-          <Github size={16} />
-          View code on GitHub
-        </a>
-      </div>
-
-      <header className="mt-8">
-        <h1 className="text-3xl font-semibold tracking-tight text-white md:text-5xl">{project.title}</h1>
-        <p className="mt-4 text-lg text-indigo-300">AI-Powered Business Analytics and SQL Performance Optimization Platform</p>
-        <p className="mt-4 leading-relaxed text-zinc-300">{project.description}</p>
-      </header>
-
-      <div className="mt-12 space-y-10 leading-relaxed text-zinc-300 [&_h2]:mb-3 [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:text-white">
-        <section>
+    <CaseStudy
+      project={project}
+      subtitle={<>
+          AI-Powered Business Analytics and SQL Performance Optimization Platform
+        </>}
+      introduction={project.description}
+    >
+        <section data-entrance>
           <h2>System architecture</h2>
           <ol className="grid gap-3" aria-label="Text-to-SQL query flow">
             {queryFlow.map(([stage, description], index) => (
@@ -54,7 +42,7 @@ export default function RetailAnalyticsPage() {
           </ol>
         </section>
 
-        <section>
+        <section data-entrance>
           <h2>Dataset and ingestion</h2>
           <p>
             The Olist Brazilian E-commerce Dataset contains approximately 100,000 orders. A Pandas-based ETL
@@ -63,7 +51,7 @@ export default function RetailAnalyticsPage() {
           </p>
         </section>
 
-        <section>
+        <section data-entrance>
           <h2>SQL performance engineering</h2>
           <p>
             The project compares query plans and execution times before and after adding B-tree and composite
@@ -72,7 +60,7 @@ export default function RetailAnalyticsPage() {
           </p>
         </section>
 
-        <section>
+        <section data-entrance>
           <h2>Retail analytics</h2>
           <p>
             The dashboard supports questions about monthly revenue, top sellers, customer lifetime value,
@@ -81,7 +69,6 @@ export default function RetailAnalyticsPage() {
             behind the recommendations.
           </p>
         </section>
-      </div>
-    </article>
+    </CaseStudy>
   );
 }

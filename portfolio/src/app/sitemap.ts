@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { projects } from "~/data/projects";
 import { getAllPosts } from "~/lib/blog";
 import { siteConfig } from "~/data/site-config";
 
@@ -26,5 +27,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     ...blogEntries,
+    ...projects.flatMap(({ caseStudyUrl }) => caseStudyUrl ? [{ url: `${siteConfig.url}${caseStudyUrl}` }] : []),
   ];
 }

@@ -107,7 +107,7 @@ export default async function BlogPostPage({
       />
       <ReadingProgress />
       <BlogThemeProvider>
-        <div className="min-h-screen -mt-16 pt-16 pb-16 md:pb-24 relative z-10">
+        <div className="journal-article min-h-screen pb-16 md:pb-24 relative z-10">
           {/* Theme toggle — fixed on right side of viewport */}
           <BlogThemeToggle />
 
@@ -116,7 +116,7 @@ export default async function BlogPostPage({
             <div className="mb-8 xl:mr-[260px]">
               <Link
                 href="/blog"
-                className="group inline-flex items-center gap-2 text-sm transition-all duration-300 px-3 py-1.5 rounded-lg"
+                className="text-link"
                 style={{ color: "var(--blog-text-muted)" }}
               >
                 <ArrowLeft size={16} className="transition-transform duration-300 group-hover:-translate-x-0.5" />
@@ -144,7 +144,7 @@ export default async function BlogPostPage({
 
                 <Link
                   href="/blog"
-                  className="group inline-flex items-center gap-2 text-sm transition-all duration-300 px-3 py-1.5 rounded-lg mt-8"
+                  className="text-link mt-8"
                   style={{ color: "var(--blog-text-muted)" }}
                 >
                   <ArrowLeft size={16} className="transition-transform duration-300 group-hover:-translate-x-0.5" />
@@ -154,7 +154,7 @@ export default async function BlogPostPage({
 
               {/* TOC sidebar — sticky alongside article body */}
               <aside className="hidden xl:block">
-                <div className="sticky top-24">
+                <div className="sticky top-28">
                   <TableOfContents headings={headings} />
                 </div>
               </aside>

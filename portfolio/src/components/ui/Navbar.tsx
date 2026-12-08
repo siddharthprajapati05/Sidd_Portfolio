@@ -1,124 +1,56 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { navItems } from "~/data/navigation";
 import { personalInfo } from "~/data/personal";
 import { useActiveSection } from "~/hooks/useActiveSection";
-import { cn } from "~/lib/cn";
+
+const sections = navItems.map(({ href }) => href.slice(1));
+const noSections: string[] = [];
+const links = [...navItems, { label: "Blog", href: "/blog" }];
 
 export function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
-  const pathname = usePathname();
-  const isHome = pathname === "/";
-  const sectionIds = navItems.map((item) => item.href.replace("#", ""));
-  const activeSection = useActiveSection(sectionIds);
+  const path = usePathname();
+  const isHome = path === "/";
+  const active = useActiveSection(isHome ? sections : noSections);
+  const [scrolled, setScrolled] = useState(false);
+  const menu = useRef<HTMLDialogElement>(null);
 
+  useEffect(() => {
+    const sync = () => setScrolled(window.scrollY > 36);
+    sync();
+    window.addEventListener("scroll", sync, { passive: true });
+    return () => window.removeEventListener("scroll", sync);
+  }, []);
+
+  const hrefFor = (href: string) => href.startsWith("#") && !isHome ? `/${href}` : href;
+  const current = (href: string) => isHome && href === `#${active || "hero"}` ? "location" : href === "/blog" && path.startsWith("/blog") ? "page" : undefined;
   return (
-    <nav className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-[960px]">
-      <div className="rounded-2xl bg-zinc-900/90 backdrop-blur-xl border border-zinc-800 px-4 py-3 md:px-5">
-        <div className="flex items-center justify-between">
-          <Link href={isHome ? "#hero" : "/"} className="text-lg font-extrabold text-white">
-            {personalInfo.name.split(" ")[0]}
-            <span className="text-indigo-500">.</span>
-          </Link>
-
-          {/* Desktop nav */}
-          <div className="hidden md:flex items-center gap-0.5">
-            {navItems.map((item) => {
-              const isActive = isHome
-                ? activeSection === item.href.replace("#", "")
-                : item.href === "#blog" && pathname.startsWith("/blog");
-              return (
-                <Link
-                  key={item.href}
-                  href={isHome ? item.href : `/${item.href}`}
-                  className={cn(
-                    "relative px-3 py-1.5 text-sm font-medium rounded-xl transition-colors",
-                    isActive
-                      ? "text-white"
-                      : "text-zinc-400 hover:text-zinc-200"
-                  )}
-                >
-                  {isActive && (
-                    <motion.span
-                      layoutId="nav-pill"
-                      className="absolute inset-0 rounded-xl bg-indigo-500/15 border border-indigo-500/30"
-                      transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
-                    />
-                  )}
-                  <span className="relative z-10">{item.label}</span>
-                </Link>
-              );
-            })}
-            <a
-              href={personalInfo.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-3 py-1.5 text-sm font-medium rounded-xl text-indigo-400 hover:bg-indigo-500/10 transition-colors"
-            >
-              Resume
-            </a>
-          </div>
-
-          {/* Mobile toggle */}
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden text-zinc-400 hover:text-indigo-400 transition-colors"
-            aria-label="Toggle menu"
-          >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+    <header className="universe-nav" data-scrolled={scrolled}>
+      <nav className="universe-shell nav-inner" aria-label="Main navigation">
+        <Link href={isHome ? "#hero" : "/"} className="nav-brand" aria-label={`${personalInfo.name} home`}>
+          <span className="nav-monogram">SP</span><span>Neural Universe</span>
+        </Link>
+        <div className="nav-links">
+          {links.map(({ label, href }) => (
+            <Link key={href} href={hrefFor(href)} data-magnetic aria-current={current(href)}>{label}</Link>
+          ))}
         </div>
-      </div>
-
-      {/* Mobile full-screen overlay */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.2 }}
-            className="md:hidden mt-2 rounded-2xl bg-zinc-900/95 backdrop-blur-xl border border-zinc-800 p-4"
-          >
-            <div className="flex flex-col gap-1">
-              {navItems.map((item) => {
-                const isActive = isHome
-                  ? activeSection === item.href.replace("#", "")
-                  : item.href === "#blog" && pathname.startsWith("/blog");
-                return (
-                  <Link
-                    key={item.href}
-                    href={isHome ? item.href : `/${item.href}`}
-                    onClick={() => setIsOpen(false)}
-                    className={cn(
-                      "px-4 py-3 rounded-xl text-base font-bold transition-all",
-                      isActive
-                        ? "text-indigo-400 bg-indigo-500/10"
-                        : "text-zinc-400 hover:text-white hover:bg-zinc-800/50"
-                    )}
-                  >
-                    {item.label}
-                  </Link>
-                );
-              })}
-              <a
-                href={personalInfo.resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setIsOpen(false)}
-                className="px-4 py-3 rounded-xl text-base font-bold transition-all text-indigo-400 hover:bg-indigo-500/10"
-              >
-                Resume
-              </a>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </nav>
+        <a className="nav-resume" data-magnetic href={personalInfo.resumeUrl} target="_blank" rel="noopener noreferrer">Resume <ArrowUpRight size={14} /></a>
+        <button className="nav-menu" aria-haspopup="dialog" aria-controls="mobile-menu" aria-label="Open navigation" onClick={() => menu.current?.showModal()}><Menu size={23} /></button>
+      </nav>
+      <dialog ref={menu} id="mobile-menu" className="nav-dialog" aria-label="Navigation menu">
+        <div className="nav-dialog-top"><span className="eyebrow">Neural Universe</span><button aria-label="Close navigation" onClick={() => menu.current?.close()}><X /></button></div>
+        <nav aria-label="Mobile navigation">
+          {links.map(({ label, href }) => (
+            <Link key={href} href={hrefFor(href)} aria-current={current(href)} onClick={() => menu.current?.close()}>{label} <ArrowUpRight size={18} /></Link>
+          ))}
+          <a href={personalInfo.resumeUrl} target="_blank" rel="noopener noreferrer" onClick={() => menu.current?.close()}>Resume <ArrowUpRight size={18} /></a>
+        </nav>
+      </dialog>
+    </header>
   );
 }

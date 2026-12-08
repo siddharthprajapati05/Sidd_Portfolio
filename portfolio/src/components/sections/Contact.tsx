@@ -1,54 +1,26 @@
-"use client";
-
-import { Mail, MapPin } from "lucide-react";
+import { ArrowUpRight, Download, MapPin } from "lucide-react";
 import { personalInfo } from "~/data/personal";
-import { AnimatedSection } from "~/components/ui/AnimatedSection";
-import { SectionHeading } from "~/components/ui/SectionHeading";
-import { Button } from "~/components/ui/Button";
+import { NeuralScene } from "~/components/universe/NeuralScene";
 
 export function Contact() {
   return (
-    <AnimatedSection id="contact">
-      <div className="mx-auto max-w-2xl text-center">
-        <SectionHeading
-          title="Get in Touch"
-          subtitle="Have a project in mind or just want to say hello?"
-        />
-        <div className="flex flex-col items-center gap-4">
-          <div className="flex items-center gap-2 text-[#a1a1aa]">
-            <Mail size={18} className="text-indigo-400/60" />
-            <a
-              href={`mailto:${personalInfo.email}`}
-              className="hover:text-indigo-400 transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(99,102,241,0.5)]"
-            >
-              {personalInfo.email}
-            </a>
-          </div>
-          <div className="flex items-center gap-2 text-[#a1a1aa]">
-            <MapPin size={18} className="text-indigo-400/60" />
-            <span>{personalInfo.location}</span>
-          </div>
-          <div className="mt-6 flex gap-4">
-            {personalInfo.socials.map((social) => (
-              <a
-                key={social.platform}
-                href={social.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-4 py-2 text-sm glass rounded-lg text-[#a1a1aa] hover:text-indigo-400 transition-all duration-300 hover:shadow-[0_0_20px_rgba(99,102,241,0.2)] hover:border-indigo-500/30"
-              >
-                {social.platform}
-              </a>
-            ))}
-          </div>
-          <div className="mt-6">
-            <Button href={`mailto:${personalInfo.email}`} variant="primary" size="lg">
-              <Mail size={18} className="mr-2" />
-              Send me an email
-            </Button>
-          </div>
+    <section id="contact" className="universe-section contact-section">
+      <div className="contact-field"><NeuralScene /></div>
+      <div className="universe-shell">
+        <div className="section-intro">
+          <p className="eyebrow"><MapPin size={13} /> {personalInfo.location}</p>
+          <h2 data-entrance>Get in Touch<span>.</span></h2>
+          <p>Have a project in mind or just want to say hello?</p>
+        </div>
+        <a className="contact-email" href={`mailto:${personalInfo.email}`}>{personalInfo.email} <ArrowUpRight aria-hidden="true" /></a>
+        <div className="contact-actions">
+          <a className="universe-button primary" href={`mailto:${personalInfo.email}`} data-magnetic>Send me an email <ArrowUpRight size={17} /></a>
+          <a className="universe-button outline" href={personalInfo.resumeUrl} download data-magnetic>Download Resume <Download size={16} /></a>
+        </div>
+        <div className="contact-socials">
+          {personalInfo.socials.map(({ platform, url }) => <a key={platform} href={url} target="_blank" rel="noopener noreferrer">{platform} <ArrowUpRight size={14} /></a>)}
         </div>
       </div>
-    </AnimatedSection>
+    </section>
   );
 }

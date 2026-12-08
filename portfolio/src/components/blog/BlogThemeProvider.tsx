@@ -31,13 +31,14 @@ export function BlogThemeProvider({ children }: { children: React.ReactNode }) {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    try {
-      const stored = localStorage.getItem(STORAGE_KEY) as BlogTheme | null;
-      if (stored === "light" || stored === "dark") {
-        setTheme(stored);
-      }
-    } catch {}
-    setMounted(true);
+    const frame = requestAnimationFrame(() => {
+      try {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (stored === "light" || stored === "dark") setTheme(stored);
+      } catch {}
+      setMounted(true);
+    });
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   useEffect(() => {
@@ -56,6 +57,7 @@ export function BlogThemeProvider({ children }: { children: React.ReactNode }) {
     <BlogThemeContext.Provider value={{ theme, toggleTheme }}>
       <div
         className={`blog-theme ${theme === "light" ? "blog-theme-light" : ""}`}
+        suppressHydrationWarning
         style={{ backgroundColor: "var(--blog-bg)", color: "var(--blog-text)" }}
       >
         {/* Inline script prevents dark→light flash for returning users */}

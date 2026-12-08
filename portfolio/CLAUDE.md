@@ -29,31 +29,30 @@ Portfolio site built with **Next.js 16** (App Router), **React 19**, **Tailwind 
 
 ### Source structure
 
-- `src/app/` — App Router pages. `layout.tsx` loads fonts (Inter, JetBrains Mono, Playfair Display, Lora), metadata, and shared chrome (StarField, Navbar, Footer). `page.tsx` is the homepage composing all sections.
+- `src/app/` — App Router pages. `layout.tsx` loads local fonts, metadata, and the shared Navbar and Footer. `page.tsx` is the homepage composing all sections.
 - `src/app/blog/` — Blog routes. `page.tsx` (list), `[slug]/page.tsx` (SSG post).
-- `src/components/sections/` — Homepage sections rendered in order: Hero → About → Projects → TechStack → Experience → Blog → Testimonials → ResumeCTA → Contact
-- `src/components/ui/` — Reusable UI components (Navbar, Footer, Button, AnimatedSection, BlogCard, cards, badges)
+- `src/components/sections/` — Homepage sections rendered in order: Hero → About → Projects → TechStack → Experience → Certificates → Achievements → ResumeCTA → Contact
+- `src/components/ui/` — Reusable UI components (Navbar, Footer, BlogCard, SkillBadge)
 - `src/components/blog/` — Blog-specific components (BlogHeader, TableOfContents, ReadingProgress, BlogThemeProvider, BlogThemeToggle)
-- `src/components/effects/` — Visual effects (StarField, CursorFollower, GradientOrb, DotGrid, GlowEffect)
+- `src/components/universe/` — Neural scene, opening animation, project scrolling, and shared case study presentation
 - `src/data/` — Portfolio content as typed TypeScript constants (personal info, projects, skills, experience, testimonials, navigation, site-config). Blog data comes from `content/blog/` markdown, not `src/data/`.
 - `src/types/data.ts` — Shared TypeScript interfaces for all data structures (including `BlogPostMeta`, `BlogPostFull`)
 - `src/lib/blog.ts` — Blog parsing layer (server-only): reads markdown from `content/blog/`, parses frontmatter, renders HTML via unified pipeline (includes `rehype-raw` for raw HTML support), exports `extractHeadings()` for TOC
 - `src/lib/profile.ts` — Build-time reader for profile images in `public/profile/`
 - `src/lib/cn.ts` — `cn()` utility combining clsx + tailwind-merge
-- `src/lib/motion.ts` — Reusable Framer Motion variants (fadeInUp, fadeIn, scaleIn, slideInLeft/Right, staggerContainer, staggerItem)
 - `scripts/convert-images.mjs` — HEIC → WebP conversion script (runs via predev/prebuild hooks)
-- `src/hooks/useActiveSection.ts` — IntersectionObserver hook for navbar active state (homepage only)
+- `src/hooks/useActiveSection.ts` — Scroll position tracking for navbar active state (homepage only)
 - `content/blog/` — Markdown blog posts with YAML frontmatter (project root, not inside `src/`)
 
 ### Key patterns
 
-- **Client components**: All interactive components use `"use client"`. Section components that animate use `AnimatedSection` wrapper (Framer Motion `useInView` with `once: true`).
+- **Client components**: All interactive components use `"use client"`. `InterfaceMotion` observes editorial reveals. Framer Motion handles the portrait, GSAP handles project scrolling, and Three.js renders the neural scene.
 - **Data-driven content**: Portfolio content lives in `src/data/`. Blog content lives in `content/blog/` as markdown files. Components import and render these — no hardcoded content in components.
-- **Design system**: Dark theme (#0a0a0a background) with warm red accent (#ef4444). CSS custom properties defined in `globals.css` under `@theme inline`. Custom utility classes: `.glass`, `.glass-hover`, `.glow-accent`, `.bento-grid`, `.bento-card`, `.prose-blog`. Blog post pages have a scoped dark/light theme system via `.blog-theme` / `.blog-theme-light` CSS classes with `--blog-*` custom properties.
+- **Design system**: Neural Universe uses an obsidian background and electric blue accents defined in `universe.css`. `globals.css` contains Tailwind setup and blog prose styles. Blog post pages have a scoped dark/light theme system via `.blog-theme` / `.blog-theme-light` CSS classes with `--blog-*` custom properties.
 - **Tailwind v4**: Uses `@import "tailwindcss"` and `@theme inline` syntax (not v3 `@tailwind` directives). PostCSS plugin is `@tailwindcss/postcss`.
 - **Icons**: lucide-react for all icons.
-- **Shared layout chrome**: StarField, Navbar, and Footer live in `layout.tsx` (shared across all routes). CursorFollower is homepage-only (stays in `page.tsx`).
-- **Dual-mode Navbar**: On homepage (`/`), uses IntersectionObserver for active section + hash hrefs. On blog pages (`/blog/*`), uses pathname detection for active state + prefixed hrefs (`/#section`). Logo links to `#hero` on homepage, `/` elsewhere.
+- **Shared layout chrome**: Navbar and Footer live in `layout.tsx` and are shared across routes. The Three.js scene is loaded by the homepage hero.
+- **Dual-mode Navbar**: On homepage (`/`), uses scroll position for the active section + hash hrefs. On blog pages (`/blog/*`), uses pathname detection for active state + prefixed hrefs (`/#section`). Logo links to `#hero` on homepage, `/` elsewhere.
 
 ---
 

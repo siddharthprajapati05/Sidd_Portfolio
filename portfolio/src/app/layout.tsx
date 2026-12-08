@@ -1,32 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Lora, Playfair_Display } from "next/font/google";
 import { siteConfig } from "~/data/site-config";
-import { StarField } from "~/components/effects/StarField";
 import { Navbar } from "~/components/ui/Navbar";
 import { Footer } from "~/components/ui/Footer";
+import { InterfaceMotion } from "~/components/universe/InterfaceMotion";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/space-grotesk";
+import "@fontsource-variable/jetbrains-mono";
+import "@fontsource-variable/playfair-display";
+import "@fontsource-variable/lora";
 import "./globals.css";
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
-});
-
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-});
-
-const lora = Lora({
-  variable: "--font-lora",
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-});
+import "./universe.css";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -60,16 +43,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body
-        className={`${inter.variable} ${jetbrainsMono.variable} ${playfair.variable} ${lora.variable} font-sans antialiased bg-[#0a0a0a] text-[#fafafa]`}
-      >
-        <StarField />
+    <html lang="en" id="site-top">
+      <body>
+        <a className="skip-link" href="#main-content">Skip to content</a>
         <Navbar />
-        <main className="relative z-10 pt-16">
-          {children}
-        </main>
+        <main id="main-content" tabIndex={-1}>{children}</main>
         <Footer />
+        <InterfaceMotion />
       </body>
     </html>
   );

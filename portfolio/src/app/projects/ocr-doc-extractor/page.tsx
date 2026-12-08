@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowLeft, Github } from "lucide-react";
+import { CaseStudy, DataBars } from "~/components/universe/CaseStudy";
 import { projects } from "~/data/projects";
 
 const project = projects.find(({ id }) => id === "ocr-doc-extractor")!;
@@ -53,38 +52,18 @@ const evaluations = [
 
 export default function DocumentExtractorPage() {
   return (
-    <article className="mx-auto max-w-4xl px-6 pb-20 pt-12 md:pt-20">
-      <div className="flex flex-wrap gap-5 text-sm text-indigo-300">
-        <Link href="/#projects" className="inline-flex items-center gap-2 hover:text-indigo-200">
-          <ArrowLeft size={16} />
-          Back to Projects
-        </Link>
-        <a href={project.githubUrl} className="inline-flex items-center gap-2 hover:text-indigo-200">
-          <Github size={16} />
-          View code on GitHub
-        </a>
-      </div>
-
-      <header className="mt-8">
-        <h1 className="text-3xl font-semibold tracking-tight text-white md:text-5xl">{project.title}</h1>
-        <p className="mt-4 text-lg text-indigo-300">OCR-Robust Structured Information Extraction using Qwen2.5 and QLoRA</p>
-        <p className="mt-4 leading-relaxed text-zinc-300">
+    <CaseStudy
+      project={project}
+      subtitle={<>
+          OCR-Robust Structured Information Extraction using Qwen2.5 and QLoRA
+        </>}
+      introduction={<>
           OCR errors such as swapped characters, corrupted labels, and inconsistent field ordering make fixed
           extraction rules brittle. This project uses a fine-tuned language model to correct those errors and
           return JSON with a full name, date of birth in YYYY-MM-DD format, alphanumeric ID number, and address.
-        </p>
-        <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
-          {project.highlights?.map(({ label, detail }) => (
-            <div key={label} className="glass rounded-lg p-4">
-              <dt className="text-sm font-semibold text-white">{label}</dt>
-              <dd className="mt-1 text-sm text-zinc-400">{detail}</dd>
-            </div>
-          ))}
-        </dl>
-      </header>
-
-      <div className="mt-12 space-y-10 leading-relaxed text-zinc-300 [&_h2]:mb-3 [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:text-white [&_p+p]:mt-3">
-        <section>
+        </>}
+    >
+        <section data-entrance>
           <h2>Synthetic dataset and OCR noise</h2>
           <p>
             The generator renders synthetic Indian names, dates of birth, identification numbers, and addresses
@@ -112,7 +91,7 @@ export default function DocumentExtractorPage() {
           </table>
         </section>
 
-        <section>
+        <section data-entrance>
           <h2>Model and fine-tuning</h2>
           <p>
             QLoRA keeps the decoder-only Qwen2.5 backbone frozen in 4-bit NF4 and updates only the PEFT
@@ -130,7 +109,7 @@ export default function DocumentExtractorPage() {
           </dl>
         </section>
 
-        <section>
+        <section data-entrance>
           <h2>Evaluation against the zero-shot model</h2>
           <p>
             Both models were evaluated on 200 medium-noise validation records and 200 held-out high-noise
@@ -138,7 +117,19 @@ export default function DocumentExtractorPage() {
             improved exact match by 77 percentage points on validation and 71 percentage points on the
             high-noise test set. Both models produced valid JSON on both splits.
           </p>
-          <div className="mt-5 grid gap-6 md:grid-cols-2">
+          <DataBars
+            title="Full-record exact match"
+            max={100}
+            unit="%"
+            rows={evaluations.flatMap(({ title, rows }) => {
+              const [, baseline, fineTuned] = rows[rows.length - 1];
+              return [
+                { label: `${title} / zero-shot`, value: parseFloat(baseline), display: baseline },
+                { label: `${title} / fine-tuned`, value: parseFloat(fineTuned), display: fineTuned },
+              ];
+            })}
+          />
+          <div className="mt-5 grid gap-6 lg:grid-cols-2">
             {evaluations.map(({ title, rows }) => (
               <table key={title} className="w-full self-start text-left text-sm">
                 <caption className="mb-2 text-left font-semibold text-white">{title}</caption>
@@ -163,7 +154,7 @@ export default function DocumentExtractorPage() {
           </div>
         </section>
 
-        <section>
+        <section data-entrance>
           <h2>Tooling and reusable artifacts</h2>
           <p>
             The Python pipeline uses PyTorch, Hugging Face Transformers, Accelerate, PEFT, TRL, and
@@ -173,7 +164,7 @@ export default function DocumentExtractorPage() {
           </p>
         </section>
 
-        <section>
+        <section data-entrance>
           <h2>Applications and next steps</h2>
           <p>
             The structured output can support OCR post-processing, document digitization, onboarding, and
@@ -183,7 +174,6 @@ export default function DocumentExtractorPage() {
             more document types and regional languages.
           </p>
         </section>
-      </div>
-    </article>
+    </CaseStudy>
   );
 }

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { CaseStudy, DataBars } from "~/components/universe/CaseStudy";
 import { projects } from "~/data/projects";
 
 const project = projects.find(({ id }) => id === "mgrs")!;
@@ -27,32 +26,16 @@ const results = [
 
 export default function MgrsPage() {
   return (
-    <article className="mx-auto max-w-4xl px-6 pb-20 pt-12 md:pt-20">
-      <Link href="/#projects" className="inline-flex items-center gap-2 text-sm text-indigo-300 hover:text-indigo-200">
-        <ArrowLeft size={16} />
-        Back to Projects
-      </Link>
-
-      <header className="mt-8">
-        <h1 className="text-3xl font-semibold tracking-tight text-white md:text-5xl">{project.title}</h1>
-        <p className="mt-4 text-lg text-indigo-300">{subtitle}</p>
-        <p className="mt-4 leading-relaxed text-zinc-300">
+    <CaseStudy
+      project={project}
+      subtitle={subtitle}
+      introduction={<>
           Language barriers and manual triage can delay civic complaint resolution or send cases to the wrong department.
           MGRS lets citizens report issues in their preferred language and combines multilingual AI, routing rules, and
           administrative review to classify complaints, assess urgency, and estimate resolution deadlines.
-        </p>
-        <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
-          {project.highlights?.map(({ label, detail }) => (
-            <div key={label} className="glass rounded-lg p-4">
-              <dt className="text-sm font-semibold text-white">{label}</dt>
-              <dd className="mt-1 text-sm text-zinc-400">{detail}</dd>
-            </div>
-          ))}
-        </dl>
-      </header>
-
-      <div className="mt-12 space-y-10 leading-relaxed text-zinc-300 [&_h2]:mb-3 [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:text-white [&_p+p]:mt-3">
-        <section>
+        </>}
+    >
+        <section data-entrance>
           <h2>Model and training</h2>
           <p>
             The custom mgrs-indicbertv2-v1 model fine-tunes ai4bharat/IndicBERTv2-MLM-only for two tasks. One head
@@ -68,13 +51,18 @@ export default function MgrsPage() {
           </p>
         </section>
 
-        <section>
+        <section data-entrance>
           <h2>Dataset and evaluation</h2>
           <p>
             Data preparation included multilingual text cleanup, Hinglish normalization, label preparation,
             tokenization, and attention masking.
           </p>
-          <div className="mt-4 grid gap-4 md:grid-cols-2">
+          <DataBars
+            title="Distribution of the 37,831 records"
+            max={37831}
+            rows={dataset.map(([label, display]) => ({ label, display, value: Number(display.replaceAll(",", "")) }))}
+          />
+          <div className="mt-4 grid gap-4 lg:grid-cols-2">
             <table className="w-full self-start text-left text-sm">
               <thead><tr><th scope="col">Dataset source</th><th scope="col" className="text-right">Records</th></tr></thead>
               <tbody>
@@ -101,7 +89,7 @@ export default function MgrsPage() {
           </div>
         </section>
 
-        <section>
+        <section data-entrance>
           <h2>Multilingual processing and emergency escalation</h2>
           <p>
             The platform supports English, Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam,
@@ -116,7 +104,7 @@ export default function MgrsPage() {
           </p>
         </section>
 
-        <section>
+        <section data-entrance>
           <h2>Four-service architecture</h2>
           <ul className="list-disc space-y-2 pl-5">
             <li>React, TypeScript, Tailwind CSS, and Vite power the citizen and administrator portals.</li>
@@ -130,7 +118,7 @@ export default function MgrsPage() {
           </p>
         </section>
 
-        <section>
+        <section data-entrance>
           <h2>Citizen and administrator workflows</h2>
           <p>
             Citizens register, submit complaints with photos and location details, and receive a tracking ID and an
@@ -148,7 +136,7 @@ export default function MgrsPage() {
           </p>
         </section>
 
-        <section>
+        <section data-entrance>
           <h2>Impact and future enhancements</h2>
           <p>
             MGRS makes civic complaint submission accessible in more languages and automates the initial triage
@@ -157,7 +145,6 @@ export default function MgrsPage() {
             improvements informed by administrator feedback.
           </p>
         </section>
-      </div>
-    </article>
+    </CaseStudy>
   );
 }

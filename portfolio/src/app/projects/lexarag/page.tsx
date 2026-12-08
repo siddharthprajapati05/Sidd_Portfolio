@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowLeft, Github } from "lucide-react";
+import { CaseStudy } from "~/components/universe/CaseStudy";
 import { projects } from "~/data/projects";
 
 const project = projects.find(({ id }) => id === "lexarag")!;
@@ -30,32 +29,18 @@ const modules = [
 
 export default function LexaRagPage() {
   return (
-    <article className="mx-auto max-w-4xl px-6 pb-20 pt-12 md:pt-20">
-      <div className="flex flex-wrap gap-5 text-sm text-indigo-300">
-        <Link href="/#projects" className="inline-flex items-center gap-2 hover:text-indigo-200">
-          <ArrowLeft size={16} />
-          Back to Projects
-        </Link>
-        <a href={project.githubUrl} className="inline-flex items-center gap-2 hover:text-indigo-200">
-          <Github size={16} />
-          View code on GitHub
-        </a>
-      </div>
-
-      <header className="mt-8">
-        <h1 className="text-3xl font-semibold tracking-tight text-white md:text-5xl">{project.title}</h1>
-        <p className="mt-4 text-lg text-indigo-300">
+    <CaseStudy
+      project={project}
+      subtitle={<>
           Intelligent Document Analysis and Conversational Question Answering using Retrieval-Augmented Generation
-        </p>
-        <p className="mt-4 leading-relaxed text-zinc-300">
+        </>}
+      introduction={<>
           Comparing articles and reports by hand takes time, and a general-purpose language model may lack access
           to the documents a researcher wants to verify. LexaRAG builds a searchable index from the sources
           supplied for each session, then retrieves relevant passages before generating an answer.
-        </p>
-      </header>
-
-      <div className="mt-12 space-y-10 leading-relaxed text-zinc-300 [&_h2]:mb-3 [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:text-white [&_p+p]:mt-3">
-        <section>
+        </>}
+    >
+        <section data-entrance>
           <h2>Document ingestion and indexing</h2>
           <p>
             LangChain document loaders extract web article text, and PyPDF extracts machine-readable text from
@@ -66,7 +51,7 @@ export default function LexaRagPage() {
           </p>
         </section>
 
-        <section>
+        <section data-entrance>
           <h2>Semantic retrieval and answer generation</h2>
           <p>
             LexaRAG embeds the user question with the same model used for document chunks. FAISS retrieves the
@@ -89,7 +74,7 @@ export default function LexaRagPage() {
           </dl>
         </section>
 
-        <section>
+        <section data-entrance>
           <h2>Python application architecture</h2>
           <p>
             The dark-themed Streamlit interface brings source entry, PDF uploads, document processing, chat
@@ -106,7 +91,7 @@ export default function LexaRagPage() {
           </dl>
         </section>
 
-        <section>
+        <section data-entrance>
           <h2>Applications and future work</h2>
           <p>
             The same workflow supports news research, literature review, report comparison, and multi-document
@@ -119,7 +104,6 @@ export default function LexaRagPage() {
             streaming responses, and a containerized FastAPI backend.
           </p>
         </section>
-      </div>
-    </article>
+    </CaseStudy>
   );
 }

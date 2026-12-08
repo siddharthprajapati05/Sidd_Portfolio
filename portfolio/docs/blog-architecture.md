@@ -63,7 +63,7 @@ src/lib/blog.ts                ← Server-only parsing layer
 ### Data Flow
 
 - **Homepage:** `page.tsx` calls `getLatestPosts(4)` → passes `BlogPostMeta[]` as prop to `<Blog>` section (client component for animations) → renders `BlogCard` components
-- **Blog list:** `blog/page.tsx` calls `getAllPosts()` → adaptive layout: centered single card (1 post), responsive grid (2-3 posts), or bento-grid (4+ posts)
+- **Blog list:** `blog/page.tsx` calls `getAllPosts()` → editorial list of posts with their cover images and summaries
 - **Blog post:** `blog/[slug]/page.tsx` calls `getPostBySlug(slug)` → wrapped in `BlogThemeProvider` (dark/light theme) → clean Substack-style layout with `BlogHeader` → serif `<article>` + `ReadingProgress` bar + floating `BlogThemeToggle`
 
 ---
@@ -136,7 +136,6 @@ interface BlogPostFull extends BlogPostMeta {
 | `TableOfContents` | `src/components/blog/TableOfContents.tsx` | Client | Sticky sidebar TOC on `xl:` screens. `IntersectionObserver` highlights active `<h2>`. Theme-aware colors via `var(--blog-*)`. Hidden below `xl` breakpoint |
 | `ReadingProgress` | `src/components/blog/ReadingProgress.tsx` | Client | 3px progress bar fixed at viewport top (`z-[60]`). Uses `var(--blog-accent)` for color. Tracks scroll through `<article>` via `scaleX` transform |
 | `BlogCard` | `src/components/ui/BlogCard.tsx` | Server | `<Link>` card to `/blog/[slug]`. `featured` prop controls bento size + min-height. Formats dates via `toLocaleDateString` |
-| `Blog` (section) | `src/components/sections/Blog.tsx` | Client | Homepage section. Accepts `posts: BlogPostMeta[]` prop. Featured layout (1 large + 3 small) if ≥4 posts, flat grid otherwise. "View all posts →" link |
 
 ---
 
@@ -214,7 +213,7 @@ The Navbar (`src/components/ui/Navbar.tsx`) handles two contexts:
 
 | Context | Active State | Link Hrefs | Logo Href |
 |---------|-------------|------------|-----------|
-| Homepage (`/`) | `IntersectionObserver` via `useActiveSection` | `#section` (hash) | `#hero` |
+| Homepage (`/`) | Scroll position via `useActiveSection` | `#section` (hash) | `#hero` |
 | Blog pages (`/blog/*`) | Pathname detection: "Blog" always active | `/#section` (prefixed) | `/` |
 
 Uses `usePathname()` from `next/navigation`. `isHome = pathname === "/"` drives all conditional logic.
@@ -228,7 +227,6 @@ Uses `usePathname()` from `next/navigation`. `isHome = pathname === "/"` drives 
 ```
 <html>
   <body>
-    <StarField />      ← Visual continuity across all pages
     <Navbar />         ← Dual-mode navigation
     <main>
       {children}       ← Page content
@@ -237,5 +235,3 @@ Uses `usePathname()` from `next/navigation`. `isHome = pathname === "/"` drives 
   </body>
 </html>
 ```
-
-`CursorFollower` stays in `src/app/page.tsx` (homepage-only — CPU-intensive mouse tracking, unnecessary on reading pages).

@@ -1,129 +1,84 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
-import { FileCheck2 } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 import { personalInfo } from "~/data/personal";
-import { AnimatedSection } from "~/components/ui/AnimatedSection";
-import { SectionHeading } from "~/components/ui/SectionHeading";
+import { Counter } from "~/components/universe/Counter";
 
 const stats = [
   { value: "700+", label: "DSA Problems" },
   { value: "5+", label: "Projects Delivered" },
   { value: "10+", label: "Certificates" },
 ];
-interface AboutProps {
-  profileImages?: string[];
-}
 
-export function About({ profileImages = [] }: AboutProps) {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const imageCount = profileImages.length;
-  const hasMultiple = imageCount > 1;
+export function About({ profileImages = [] }: { profileImages?: string[] }) {
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const reduce = useReducedMotion();
+  const frame = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: frame, offset: ["start end", "end start"] });
+  const parallax = useTransform(scrollYProgress, [0, 1], ["-5%", "5%"]);
 
-  const nextImage = useCallback(() => {
-    setCurrentIndex((prev) => (prev + 1) % imageCount);
-  }, [imageCount]);
-
-  // Auto-advance every 3s when multiple images
   useEffect(() => {
-    if (!hasMultiple) return;
-    const timer = setInterval(nextImage, 3000);
-    return () => clearInterval(timer);
-  }, [hasMultiple, nextImage]);
+    if (paused || reduce || profileImages.length < 2) return;
+    const interval = setInterval(() => {
+      if (!document.hidden && frame.current) {
+        const rect = frame.current.getBoundingClientRect();
+        if (rect.bottom > 0 && rect.top < innerHeight) setIndex((value) => (value + 1) % profileImages.length);
+      }
+    }, 4500);
+    return () => clearInterval(interval);
+  }, [paused, reduce, profileImages.length]);
 
   return (
-    <AnimatedSection id="about">
-      <div className="mx-auto max-w-4xl">
-        <SectionHeading title="About Me" subtitle="Get to know me better" />
-        <div className="mx-auto grid max-w-3xl gap-8">
-          {/* Profile photo / carousel */}
-          <div className="relative mx-auto aspect-square w-full max-w-sm overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-            <div className="absolute -inset-1 rounded-2xl bg-gradient-to-br from-indigo-500/20 to-violet-500/20 blur-xl opacity-50 z-0" />
-
-            {imageCount === 0 ? (
-              <div className="relative z-10 w-full h-full flex items-center justify-center">
-                <span className="text-[#a1a1aa]/60 text-sm font-mono">
-                  Profile Photo
-                </span>
-              </div>
-            ) : (
-              <div className="relative z-10 w-full h-full">
-                <AnimatePresence mode="wait">
+    <section id="about" className="universe-section about-section">
+      <div className="universe-shell">
+        <div className="about-editorial">
+          <figure className="portrait">
+            <div className="portrait-frame" ref={frame} data-entrance>
+              <AnimatePresence initial={false}>
+                {profileImages[index] && (
                   <motion.div
-                    key={currentIndex}
-                    initial={hasMultiple ? { opacity: 0, scale: 1.05 } : false}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.97 }}
-                    transition={{ duration: 0.6, ease: [0.4, 0, 0.2, 1] }}
-                    className="absolute inset-0"
+                    className="portrait-image"
+                    key={profileImages[index]}
+                    initial={{ opacity: reduce ? 1 : 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: reduce ? 0 : 0.55 }}
+                    style={{ y: reduce ? 0 : parallax }}
                   >
-                    <Image
-                      src={profileImages[currentIndex]}
-                      alt={`Profile photo ${currentIndex + 1}`}
-                      fill
-                      className="object-cover rounded-2xl"
-                      sizes="(max-width: 416px) calc(100vw - 32px), 384px"
-                      priority={currentIndex === 0}
-                    />
+                    <Image src={profileImages[index]} alt={`${personalInfo.name}, profile photo ${index + 1}`} fill sizes="(max-width: 720px) 88vw, 37vw" />
                   </motion.div>
-                </AnimatePresence>
-
-                {/* Dot indicators */}
-                {hasMultiple && (
-                  <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-20">
-                    {profileImages.map((_, i) => (
-                      <button
-                        key={i}
-                        onClick={() => setCurrentIndex(i)}
-                        className={`h-2 rounded-full transition-all duration-300 ${
-                          i === currentIndex
-                            ? "bg-white w-6"
-                            : "bg-white/40 hover:bg-white/60 w-2"
-                        }`}
-                        aria-label={`Go to image ${i + 1}`}
-                      />
-                    ))}
-                  </div>
                 )}
-              </div>
-            )}
-          </div>
-
-          <div>
-            <div className="space-y-4 text-base leading-relaxed text-[#a1a1aa]">
-              {personalInfo.bio.split("\n\n").map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
+              </AnimatePresence>
             </div>
-            <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
-              {stats.map((stat) => (
-                <div
-                  key={stat.label}
-                  className="glass rounded-lg p-4 text-center transition-all duration-300 hover:shadow-[0_0_20px_rgba(99,102,241,0.15)]"
-                >
-                  <p className="text-2xl font-bold text-[#fafafa]">
-                    {stat.value}
-                  </p>
-                  <p className="text-sm text-[#a1a1aa]/60 mt-1">
-                    {stat.label}
-                  </p>
-                </div>
-              ))}
-
-              <a
-                href="#achievements"
-                className="glass flex flex-col items-center justify-center rounded-lg p-4 text-center transition-all duration-300 hover:shadow-[0_0_20px_rgba(99,102,241,0.15)]"
-              >
-                <FileCheck2 aria-hidden="true" className="h-6 w-6 text-indigo-400" />
-                <span className="mt-2 text-sm font-medium text-zinc-200">Research Paper Accepted</span>
-                <span className="mt-1 text-xs text-zinc-400">INDIACOM 2026</span>
-              </a>
-            </div>
+            <figcaption>
+              <span>{personalInfo.name} / {personalInfo.location}</span>
+              {profileImages.length > 1 && <span className="portrait-controls">
+                {profileImages.map((path, number) => <button key={path} aria-label={`Show profile photo ${number + 1}`} aria-pressed={number === index} onClick={() => { setIndex(number); setPaused(true); }} />)}
+                {!reduce && <button className="portrait-pause" onClick={() => setPaused((value) => !value)}>{paused ? "Play" : "Pause"}</button>}
+              </span>}
+            </figcaption>
+          </figure>
+          <div className="about-copy section-intro">
+            <p className="eyebrow">Profile</p>
+            <h2 data-entrance>About Me<span>.</span></h2>
+            {personalInfo.bio.split("\n\n").map((paragraph) => (
+              <p data-entrance className="about-paragraph" key={paragraph}>
+                {paragraph.split(/(AI\/ML|Generative AI|LLMs|Deep Learning|Full-Stack Development|model fine-tuning|RAG|NLP)/g).map((part, index) =>
+                  index % 2 ? <strong key={index}>{part}</strong> : part,
+                )}
+              </p>
+            ))}
           </div>
         </div>
+        <div className="about-stats">
+          {stats.map(({ value, label }) => <div key={label}><strong><Counter value={value} /></strong><span>{label}</span></div>)}
+          <a href="#achievements"><strong>2026 <ArrowUpRight size={19} /></strong><span>Research Paper Accepted · INDIACOM 2026</span></a>
+        </div>
       </div>
-    </AnimatedSection>
+    </section>
   );
 }

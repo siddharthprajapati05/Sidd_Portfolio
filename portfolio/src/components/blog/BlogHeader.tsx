@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { BlogPostMeta } from "~/types/data";
 
 interface BlogHeaderProps {
@@ -12,9 +13,9 @@ export function BlogHeader({ post }: BlogHeaderProps) {
   });
 
   return (
-    <header className="mb-8">
+    <header className="journal-header mb-8">
       <h1
-        className="text-3xl md:text-4xl lg:text-[2.75rem] font-bold leading-tight tracking-tight"
+        className="journal-title"
         style={{ color: "var(--blog-text-strong)" }}
       >
         {post.title}
@@ -54,11 +55,13 @@ export function BlogHeader({ post }: BlogHeaderProps) {
         ))}
       </div>
       {post.coverImage && (
-        <div className="mt-8 -mx-2 md:-mx-4">
-          <img
+        <div className="journal-cover">
+          <Image
             src={post.coverImage}
             alt={post.title}
-            className="w-full rounded-xl"
+            fill
+            sizes="(max-width: 760px) 90vw, 740px"
+            className="object-cover"
             style={{ border: "1px solid var(--blog-border)" }}
           />
         </div>
