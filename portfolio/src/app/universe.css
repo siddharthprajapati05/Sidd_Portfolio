@@ -100,14 +100,14 @@ a, button, svg { flex-shrink: 0; }
 .hero-bottom { position: absolute; z-index: 3; bottom: 18px; inset-inline: 0; display: flex; justify-content: space-between; border-top: 1px solid #344052; padding-top: 9px; color: var(--muted); font: 500 .68rem var(--font-mono); }
 .hero-bottom a:first-child svg { animation: scroll-hint 2.4s ease-in-out infinite; }
 @keyframes scroll-hint { 50% { translate: 0 4px; } }
-.opening { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #030405; animation: intro-out 310ms ease 1.22s both; }
+.opening { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #030405; animation: intro-out 310ms ease 2.69s both; }
 .opening-mark { display: grid; justify-items: center; gap: 10px; }
 .opening svg { width: 172px; fill: var(--electric); overflow: visible; }
 .opening svg circle { animation: neural-assemble 760ms cubic-bezier(.2,.65,.2,1) both; }
 .opening svg line { stroke: #366590; animation: neural-links 850ms ease both; }
 .opening .text-link { position: absolute; bottom: 5%; right: var(--gutter); }
 .opening-progress { width: 150px; height: 1px; margin-top: 5px; background: #27354a; }
-.opening-progress::after { display: block; content: ""; height: 100%; background: var(--electric); transform-origin: left; animation: opening-progress 1.25s linear both; }
+.opening-progress::after { display: block; content: ""; height: 100%; background: var(--electric); transform-origin: left; animation: opening-progress 2.69s linear both; }
 @keyframes neural-assemble { from { translate: var(--dx) var(--dy); opacity: .14; } }
 @keyframes neural-links { from, 35% { opacity: 0; } }
 @keyframes opening-progress { from { transform: scaleX(0); } }
