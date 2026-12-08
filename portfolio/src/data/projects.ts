@@ -1,125 +1,81 @@
 import { Project } from "~/types/data";
 
 export const projects: Project[] = [
-  // ── Main Projects (top row: left + right) ──
   {
-    id: "FRAMS",
-    title: "Face Recognition Attendance Management System",
+    id: "mgrs",
+    title: "Municipal Grievance Redressal System (MGRS)",
     description:
-      "AI-powered attendance system using real-time face recognition with OpenCV. Automates attendance marking with trained ML models, MySQL storage, and CSV export.",
-    techStack: ["Python", "OpenCV", "Tkinter", "NumPy", "Pandas", "MySQL", "Computer Vision"],
-    image: "/projects/face-attendance.jpg",
+      "An AI-powered multilingual civic grievance management platform. Fine-tuned IndicBERTv2 classifies citizen complaints and predicts urgency, while rules route complaints to municipal departments, estimate deadlines, and escalate hazards.",
+    techStack: ["Deep Learning", "Multilingual NLP", "Full-Stack", "Transformer Fine-Tuning", "GovTech"],
+    caseStudyUrl: "/projects/mgrs",
+    githubUrl: "https://github.com/siddharthprajapati05/Multilingual-NLP-Triage-for-Municipal-Grievance-Redressal",
     featured: true,
-    githubUrl: "https://github.com/siddharthprajapati05/Face_Attendence.git",
     highlights: [
-      {
-        icon: "Camera",
-        label: "Face Recognition",
-        detail: "OpenCV + LBPH for real-time detection",
-      },
-      {
-        icon: "Database",
-        label: "Dual Storage",
-        detail: "MySQL + CSV backup",
-      },
-      {
-        icon: "Waypoints",
-        label: "ML Training",
-        detail: "Auto image capture & model training",
-      },
-      {
-        icon: "ShieldCheck",
-        label: "Admin Panel",
-        detail: "Secure login & student management",
-      },
+      { icon: "Sparkles", label: "277.46M parameters", detail: "Fine-tuned IndicBERTv2" },
+      { icon: "Database", label: "37,831 records", detail: "Multilingual grievance training corpus" },
+      { icon: "TrendingUp", label: "93.8% peak accuracy", detail: "Complaint category classification" },
+      { icon: "Users", label: "10 languages + Hinglish", detail: "Multilingual citizen submissions" },
+      { icon: "Waypoints", label: "8 complaint categories", detail: "Automatic municipal department routing" },
+      { icon: "Package", label: "4 services", detail: "Containerized with Docker Compose" },
+    ],
+  },
+  {
+    id: "ziva",
+    title: "Ziva — AI Short Video Ads Generator",
+    description:
+      "A full-stack Generative AI SaaS that turns product photos and creative prompts into advertisement images and short social videos. Built with the PERN stack, Google GenAI, Clerk, and Cloudinary, with a credit-based generation workflow.",
+    techStack: ["Generative AI", "Full-Stack SaaS", "PERN Stack", "Multimodal AI", "Cloud Integration"],
+    githubUrl: "https://github.com/siddharthprajapati05/ziva-video-ads-generator",
+    caseStudyUrl: "/projects/ziva",
+    featured: true,
+    highlights: [
+      { icon: "Sparkles", label: "2 AI generation workflows", detail: "Ad images and image-to-video generation" },
+      { icon: "Camera", label: "3 aspect ratios", detail: "9:16, 16:9, and 1:1" },
+      { icon: "Zap", label: "20 starting credits", detail: "Allocated on registration" },
+      { icon: "Package", label: "5-second default", detail: "Target video duration" },
+      { icon: "Waypoints", label: "9 API endpoints", detail: "Includes the Clerk authentication webhook" },
+      { icon: "Database", label: "4 service integrations", detail: "Google GenAI, Clerk, Cloudinary, and Sentry" },
     ],
   },
   {
     id: "ocr-doc-extractor",
-    title: "OCR Document Field Extractor — LoRA Fine-Tuning",
+    title: "LoRA Fine-Tuned Document Field Extractor",
     description:
-      "QLoRA fine-tuned Qwen2.5-1.5B to extract structured JSON from noisy OCR output of identity documents. Achieves 78.5% exact match on out-of-distribution data — up from 7.5% zero-shot.",
-    techStack: [
-      "Python",
-      "PyTorch",
-      "Transformers",
-      "LoRA / PEFT",
-      "bitsandbytes",
-      "trl (SFTTrainer)",
-      "Qwen2.5-1.5B-Instruct",
-      "QLoRA (4-bit NF4)",
-    ],
+      "OCR-robust structured information extraction using Qwen2.5 and QLoRA. The model corrects noisy text from synthetic Indian identity documents and extracts names, dates of birth, ID numbers, and addresses as JSON.",
+    techStack: ["Generative AI", "LLM Fine-Tuning", "QLoRA", "NLP", "Document Intelligence"],
     githubUrl: "https://github.com/siddharthprajapati05/OCR-Document-Field-Extractor---LoRA-Fine-Tuning",
+    caseStudyUrl: "/projects/ocr-doc-extractor",
     image: "/projects/ocr-doc-extractor.jpg",
     featured: true,
     highlights: [
-      {
-        icon: "Sparkles",
-        label: "QLoRA 4-bit",
-        detail: "1.18% params trained, ~4 GB VRAM",
-      },
-      {
-        icon: "FlaskConical",
-        label: "Synthetic Data",
-        detail: "Custom noise generator (3–18% error)",
-      },
-      {
-        icon: "TrendingUp",
-        label: "78.5% Exact Match",
-        detail: "Up from 7.5% zero-shot baseline",
-      },
-      {
-        icon: "ShieldCheck",
-        label: "Completion Masking",
-        detail: "Loss on output only, not prompts",
-      },
+      { icon: "Sparkles", label: "1.56B base parameters", detail: "Qwen2.5-1.5B-Instruct" },
+      { icon: "Zap", label: "18.5M trainable parameters", detail: "1.18% of the model" },
+      { icon: "TrendingUp", label: "92.0% validation exact match", detail: "15.0% zero-shot baseline" },
+      { icon: "FlaskConical", label: "78.5% OOD exact match", detail: "7.5% zero-shot baseline" },
+      { icon: "Database", label: "3,400 synthetic records", detail: "Training, validation, and testing" },
+      { icon: "ShieldCheck", label: "100% JSON validity", detail: "Across both evaluation sets" },
     ],
   },
 
-  // ── Secondary Projects (bottom row: 3 equal columns) ──
   {
-    id: "AI News Research Tool",
-    title: "AI News Research Tool",
+    id: "lexarag",
+    title: "LexaRAG — AI-Powered News Research Assistant",
     description:
-      "An AI-powered news research assistant that allows users to extract insights from multiple online articles using Retrieval-Augmented Generation (RAG). It processes URLs, creates vector embeddings, and enables users to ask questions with accurate, context-based answers powered by Google Gemini.",
-    techStack: [
-      "Python",
-      "Streamlit",
-      "LangChain",
-      "Google Gemini API",
-      "FAISS",
-      "HuggingFace Embeddings",
-      "RAG",
-    ],
+      "Research up to three news articles and three PDFs in one conversation. LexaRAG uses semantic search and Google Gemini to answer questions, compare sources, and summarize documents with citations.",
+    techStack: ["Python", "Streamlit", "LangChain", "Gemini 2.5 Flash", "Sentence Transformers", "FAISS"],
     githubUrl: "https://github.com/siddharthprajapati05/url_scrapper.git",
+    caseStudyUrl: "/projects/lexarag",
     image: "/projects/rockybot.jpg",
     featured: false,
   },
   {
-    id: "AI Virtual Mouse using Hand Gestures",
-    title: "AI Virtual Mouse using Hand Gestures",
+    id: "retail-analytics",
+    title: "Retail Analytics & AI Text-to-SQL Agent",
     description:
-      "An AI-based virtual mouse system that enables users to control the computer cursor using real-time hand gestures. Built with computer vision and hand tracking, it allows cursor movement, clicking, and scrolling without physical hardware.",
-    techStack: [
-      "Python",
-      "OpenCV",
-      "MediaPipe",
-      "PyAutoGUI",
-      "Computer Vision",
-      "Gesture Recognition",
-    ],
-    image: "/projects/secondbrain.jpg",
+      "Ask retail business questions in plain English. Gemini generates schema-grounded SQL, and PostgreSQL returns results for business recommendations. The platform also benchmarks indexes and partitioning with EXPLAIN ANALYZE.",
+    techStack: ["Python", "PostgreSQL", "Gemini 2.0 Flash", "Streamlit", "Plotly", "Docker"],
+    githubUrl: "https://github.com/siddharthprajapati05/Retail-Analytics---AI-Text-to-SQL-Agent",
+    caseStudyUrl: "/projects/retail-analytics",
     featured: false,
-  },
-  {
-    id: "coming-soon",
-    title: "Coming Soon",
-    description:
-      "Another innovative project is on the way. Check back soon.",
-    techStack: ["???"],
-    image: "/projects/placeholder.jpg",
-    featured: false,
-    disabled: true,
   },
 ];
-

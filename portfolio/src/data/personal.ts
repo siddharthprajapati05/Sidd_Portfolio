@@ -4,8 +4,11 @@ export const personalInfo: PersonalInfo = {
   name: "Siddharth Prajapati",
   title: "Machine Learning Engineer",
   tagline: "Building intelligent systems and impactful AI solutions with modern machine learning technologies",
-  bio: `I'm a Machine Learning and AI enthusiast focused on building intelligent, practical, and data-driven solutions. I work with Python, TensorFlow, OpenCV, LangChain, FAISS, and modern AI technologies including Generative AI, Transformers, LLMs, fine-tuning, QLoRA, and Retrieval-Augmented Generation (RAG). Through hands-on projects, I enjoy applying AI to real-world challenges across computer vision, document intelligence, and intelligent applications. I'm continuously exploring emerging AI technologies and turning ideas into scalable, impactful, and production-oriented solutions.
-`,
+  bio: `I'm Siddharth Prajapati, a Computer Science undergraduate specializing in AI/ML at Lovely Professional University.
+
+I'm passionate about building intelligent applications using Generative AI, LLMs, Deep Learning, and Full-Stack Development. My interests include model fine-tuning, RAG, NLP, and developing scalable software solutions.
+
+I enjoy solving complex problems, exploring emerging technologies, and turning innovative ideas into real-world applications. I'm constantly learning and striving to build technology that creates meaningful impact.`,
   email: "sidp2021@gmail.com",
   location: "India",
   profileImage: "/profile.jpg",

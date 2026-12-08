@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import {
+  ArrowRight,
   ExternalLink,
   Github,
   Package,
@@ -126,6 +128,15 @@ export function ProjectCard({ project, featured, className }: ProjectCardProps) 
 
       {!isDisabled && (
         <div className="flex flex-wrap gap-4">
+          {project.caseStudyUrl && (
+            <Link
+              href={project.caseStudyUrl}
+              className="flex items-center gap-1.5 text-sm text-indigo-300 transition-colors hover:text-indigo-200"
+            >
+              Read case study
+              <ArrowRight size={16} />
+            </Link>
+          )}
           {project.githubUrl && (
             <a
               href={project.githubUrl}

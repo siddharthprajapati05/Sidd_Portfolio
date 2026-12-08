@@ -7,16 +7,16 @@ export const achievements: Achievement[] = [
     title: "Research Paper Accepted",
     topic: "A T5-Based Government Portal Question-Answering System Enhanced with a Provenance-Anchored Supersedence Ledger",
     description:
-      "Authored and published a comprehensive research paper detailing a novel architecture for reliable, source-anchored AI question-answering systems.",
+      "My paper on source-grounded question answering for government portals was accepted at INDIACOM 2026.",
     icon: "📜",
   },
   {
     id: "achievement-2",
     category: "ALGORITHMIC CONSISTENCY",
-    title: "600+ Problems Solved",
+    title: "700+ Problems Solved",
     topic: "Data Structures & Algorithms",
     description:
-      "Successfully solved over 700 complex algorithmic challenges on LeetCode and GeeksforGeeks, strengthening logic building, pattern recognition, and optimization skills.", 
+      "Solved 700+ data structures and algorithms problems across LeetCode and GeeksforGeeks.",
     icon: "💻",
   },
 ];

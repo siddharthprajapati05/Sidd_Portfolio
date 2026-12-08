@@ -26,12 +26,16 @@ This portfolio is built using:
 ---
 
 ## 📂 Key Projects Showcased
-1. **Face Recognition Attendance Management System (FRAMS)**
-   - An AI-powered attendance system that automates marking using real-time face recognition. Uses OpenCV, LBPH algorithm, and MySQL.
-2. **AI News Research Tool**
-   - A RAG-based research assistant enabling users to extract context-based insights from multiple articles via HuggingFace Embeddings, FAISS, and Google Gemini API.
-3. **AI Virtual Mouse using Hand Gestures**
-   - An interactive touchless interface tracking hand gestures to control mouse movements, clicks, and scrolling using MediaPipe and PyAutoGUI.
+1. **Municipal Grievance Redressal System (MGRS)**
+   - A multilingual civic grievance platform that uses fine-tuned IndicBERTv2 to classify complaints and predict urgency across 10 languages and Hinglish.
+2. **Ziva — AI Short Video Ads Generator**
+   - A full-stack Generative AI SaaS that turns product photos and prompts into advertisement images and short videos, with credit-based generation and cloud media storage.
+3. **LoRA Fine-Tuned Document Field Extractor**
+   - Fine-tuned Qwen2.5 with 4-bit QLoRA to extract structured JSON from simulated noisy OCR text, reaching 92.0% validation exact match and 78.5% on held-out high-noise samples.
+4. **LexaRAG — AI-Powered News Research Assistant**
+   - A conversational research assistant that uses semantic retrieval and Gemini to answer questions across up to three news URLs and three PDFs, with source citations.
+5. **Retail Analytics & AI Text-to-SQL Agent**
+   - A schema-grounded Gemini agent for retail analytics, with read-only PostgreSQL execution and query performance benchmarking.
 
 ---
 

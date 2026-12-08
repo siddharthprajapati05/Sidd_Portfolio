@@ -4,15 +4,15 @@ export const experience: Experience[] = [
   {
     id: "edu-1",
     company: "Lovely Professional University",
-    role: "B.Tech Computer Science & Engineering",
-    period: "Aug 2023 - Present",
+    role: "B.Tech in Computer Science & Engineering (AI/ML)",
+    period: "Aug 2023 – Present",
     location: "Phagwara, Punjab",
     highlights: [
-      "Pursuing Bachelor's degree in Computer Science with focus on software development and core CS fundamentals",
-      "Actively building AI/ML-based applications using technologies like TensorFlow, OpenCV, and scikit-learn",
-      "Exploring Generative AI, NLP, and Retrieval-Augmented Generation (RAG) for real-world problem solving"
+      "Specializing in Artificial Intelligence and Machine Learning, with academic interests in deep learning, natural language processing, and generative AI.",
+      "Core computer science studies include data structures and algorithms, object-oriented programming, databases, operating systems, and computer networks.",
+      "Interested in how AI models are evaluated, deployed, and integrated into full-stack applications.",
     ],
-    techUsed: ["CGPA: 8.19"],
+    techUsed: ["CGPA: 8.2/10", "Expected graduation: 2027"],
   },
   {
     id: "edu-2",

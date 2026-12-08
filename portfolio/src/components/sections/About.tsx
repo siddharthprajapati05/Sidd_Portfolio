@@ -3,18 +3,16 @@
 import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { Wrench } from "lucide-react";
+import { FileCheck2 } from "lucide-react";
 import { personalInfo } from "~/data/personal";
 import { AnimatedSection } from "~/components/ui/AnimatedSection";
 import { SectionHeading } from "~/components/ui/SectionHeading";
 
 const stats = [
-  { value: "600+", label: "DSA Problems" },
+  { value: "700+", label: "DSA Problems" },
   { value: "5+", label: "Projects Delivered" },
   { value: "10+", label: "Certificates" },
 ];
-// 
-
 interface AboutProps {
   profileImages?: string[];
 }
@@ -39,9 +37,9 @@ export function About({ profileImages = [] }: AboutProps) {
     <AnimatedSection id="about">
       <div className="mx-auto max-w-4xl">
         <SectionHeading title="About Me" subtitle="Get to know me better" />
-        <div className="grid gap-10 md:grid-cols-2 items-center">
+        <div className="mx-auto grid max-w-3xl gap-8">
           {/* Profile photo / carousel */}
-          <div className="aspect-square rounded-2xl bg-white/5 border border-white/10 relative overflow-hidden group">
+          <div className="relative mx-auto aspect-square w-full max-w-sm overflow-hidden rounded-2xl border border-white/10 bg-white/5">
             <div className="absolute -inset-1 rounded-2xl bg-gradient-to-br from-indigo-500/20 to-violet-500/20 blur-xl opacity-50 z-0" />
 
             {imageCount === 0 ? (
@@ -66,7 +64,7 @@ export function About({ profileImages = [] }: AboutProps) {
                       alt={`Profile photo ${currentIndex + 1}`}
                       fill
                       className="object-cover rounded-2xl"
-                      sizes="(max-width: 768px) 100vw, 50vw"
+                      sizes="(max-width: 416px) calc(100vw - 32px), 384px"
                       priority={currentIndex === 0}
                     />
                   </motion.div>
@@ -94,10 +92,12 @@ export function About({ profileImages = [] }: AboutProps) {
           </div>
 
           <div>
-            <p className="text-[#a1a1aa] leading-relaxed text-base whitespace-pre-line">
-              {personalInfo.bio}
-            </p>
-            <div className="mt-8 grid grid-cols-2 gap-4">
+            <div className="space-y-4 text-base leading-relaxed text-[#a1a1aa]">
+              {personalInfo.bio.split("\n\n").map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+            <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
               {stats.map((stat) => (
                 <div
                   key={stat.label}
@@ -112,15 +112,13 @@ export function About({ profileImages = [] }: AboutProps) {
                 </div>
               ))}
 
-              {/* Building Tools card */}
               <a
-                href="#projects"
-                className="glass rounded-lg p-4 text-center transition-all duration-300 hover:shadow-[0_0_20px_rgba(99,102,241,0.15)] group/card flex flex-col items-center justify-center"
+                href="#achievements"
+                className="glass flex flex-col items-center justify-center rounded-lg p-4 text-center transition-all duration-300 hover:shadow-[0_0_20px_rgba(99,102,241,0.15)]"
               >
-                <Wrench className="w-6 h-6 text-indigo-400 group-hover/card:rotate-12 transition-transform duration-300" />
-                <p className="text-sm text-[#a1a1aa]/60 mt-2">
-                  Building Useful Tools
-                </p>
+                <FileCheck2 aria-hidden="true" className="h-6 w-6 text-indigo-400" />
+                <span className="mt-2 text-sm font-medium text-zinc-200">Research Paper Accepted</span>
+                <span className="mt-1 text-xs text-zinc-400">INDIACOM 2026</span>
               </a>
             </div>
           </div>

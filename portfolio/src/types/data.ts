@@ -30,7 +30,8 @@ export interface Project {
   liveUrl?: string;
   githubUrl?: string;
   npmUrl?: string;
-  image: string;
+  caseStudyUrl?: string;
+  image?: string;
   featured: boolean;
   disabled?: boolean;
   highlights?: ProjectHighlight[];
@@ -54,7 +55,7 @@ export interface SkillCategory {
 
 export interface Skill {
   name: string;
-  icon: string;
+  icon?: string;
 }
 
 export interface Testimonial {
