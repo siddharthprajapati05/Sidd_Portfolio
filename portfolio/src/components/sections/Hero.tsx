@@ -30,7 +30,6 @@ export function Hero() {
         <div className="hero-neural">
           <NeuralScene interactive />
           <span className="scene-label scene-label-top"><i /> Neural particle field</span>
-          <span className="scene-label scene-label-bottom">Fig. 01 / Neural Universe</span>
         </div>
         <div className="hero-copy">
           <p className="eyebrow hero-intro"><span /> Neural Universe</p>
